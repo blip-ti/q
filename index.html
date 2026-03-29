@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0d0f12">
+    <title>Финансы</title>
+    <link rel="stylesheet" href="style.css?v=1.0.5">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <img src="icon.png" alt="Logo" class="splash-logo">
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Dashboard Section (Finances) -->
+        <section id="finances-section" class="app-section active">
+            <header class="centered-header">
+                <h1>Мои Финансы</h1>
+                <div class="balance-card centered" id="balance-card">
+                    <div class="card-bg-layer" id="card-bg-layer"></div>
+                    <button class="change-bg-btn" onclick="document.getElementById('card-bg-input').click()">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+                    <input type="file" id="card-bg-input" accept="image/*" style="display: none;">
+                    <p>Текущий баланс</p>
+                    <h2 id="balance">0 ₽</h2>
+                    <div class="income-expense">
+                        <div class="stat income">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            <div>
+                                <span>Доход</span>
+                                <p id="total-income">0 ₽</p>
+                            </div>
+                        </div>
+                        <div class="stat expense">
+                            <i class="fa-solid fa-arrow-down"></i>
+                            <div>
+                                <span>Расход</span>
+                                <p id="total-expense">0 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <div class="section-header">
+                    <h3>История</h3>
+                    <button class="clear-all-btn" onclick="clearAllTransactions()">Очистить всё</button>
+                </div>
+                <ul id="transaction-list" class="transaction-list">
+                </ul>
+            </main>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator-section" class="app-section">
+            <header class="centered-header">
+                <h1>Калькулятор</h1>
+            </header>
+            <div class="calculator-container">
+                <div class="calc-header">
+                    <button class="calc-history-toggle" onclick="toggleCalcHistory()"><i class="fa-solid fa-clock-rotate-left"></i> История</button>
+                    <button class="calc-clear-btn" onclick="clearCalc()">Очистить</button>
+                </div>
+                <div class="calc-display">
+                    <div id="calc-history"></div>
+                    <div id="calc-result">0</div>
+                </div>
+                <div id="calc-history-panel" class="calc-history-panel">
+                    <div class="history-header">
+                        <span>История вычислений</span>
+                        <div class="history-actions">
+                            <button class="clear-history-btn" onclick="clearCalcHistory()"><i class="fa-solid fa-trash-can"></i></button>
+                            <button class="close-history-btn" onclick="toggleCalcHistory()">&times;</button>
+                        </div>
+                    </div>
+                    <div id="calc-history-list" class="history-list">
+                        <!-- History items will be loaded here -->
+                    </div>
+                </div>
+                <div class="calc-grid">
+                    <button class="calc-btn op" onclick="clearCalc()">C</button>
+                    <button class="calc-btn op" onclick="backspace()">⌫</button>
+                    <button class="calc-btn op" onclick="appendOp('/')">÷</button>
+                    <button class="calc-btn op" onclick="appendOp('*')">×</button>
+                    
+                    <button class="calc-btn" onclick="appendNum('7')">7</button>
+                    <button class="calc-btn" onclick="appendNum('8')">8</button>
+                    <button class="calc-btn" onclick="appendNum('9')">9</button>
+                    <button class="calc-btn op" onclick="appendOp('-')">−</button>
+                    
+                    <button class="calc-btn" onclick="appendNum('4')">4</button>
+                    <button class="calc-btn" onclick="appendNum('5')">5</button>
+                    <button class="calc-btn" onclick="appendNum('6')">6</button>
+                    <button class="calc-btn op" onclick="appendOp('+')">+</button>
+                    
+                    <button class="calc-btn" onclick="appendNum('1')">1</button>
+                    <button class="calc-btn" onclick="appendNum('2')">2</button>
+                    <button class="calc-btn" onclick="appendNum('3')">3</button>
+                    <button class="calc-btn equal" onclick="calculate()">=</button>
+                    
+                    <button class="calc-btn double" onclick="appendNum('0')">0</button>
+                    <button class="calc-btn" onclick="appendNum('.')">.</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Section -->
+        <section id="notes-section" class="app-section">
+            <header class="centered-header">
+                <h1>Заметки</h1>
+            </header>
+            <div id="notes-list" class="notes-grid">
+                <!-- Notes will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Planner Section -->
+        <section id="planner-section" class="app-section">
+            <header class="centered-header">
+                <h1>Планнер</h1>
+            </header>
+            <div id="planner-list" class="planner-list">
+                <!-- Plans will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Bottom Navigation with Central Action -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchSection('finances-section', this)">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Финансы</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('calculator-section', this)">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Учёты</span>
+            </div>
+            
+            <div class="nav-central">
+                <button class="central-btn" id="central-add-btn" onclick="handleCentralAction()">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="nav-item" onclick="switchSection('notes-section', this)">
+                <i class="fa-solid fa-note-sticky"></i>
+                <span>Заметки</span>
+            </div>
+            <div class="nav-item" onclick="switchSection('planner-section', this)">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Планы</span>
+            </div>
+        </nav>
+
+        <!-- Modals -->
+        <!-- Transaction Modal (Existing) -->
+        <div class="modal-overlay" id="modal">
+            <div class="modal">
+                <h3 id="modal-title">Новая транзакция</h3>
+                <form id="transaction-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="transaction-type-toggle">
+                        <input type="radio" id="type-expense" name="type" value="expense" checked>
+                        <label for="type-expense" class="expense-label">Расход</label>
+                        <input type="radio" id="type-income" name="type" value="income">
+                        <label for="type-income" class="income-label">Доход</label>
+                    </div>
+                    <div class="form-control">
+                        <label for="text">Название</label>
+                        <input type="text" id="text" placeholder="Например: Продукты" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Выберите категорию</label>
+                        <div class="category-grid" id="category-grid">
+                            <div class="category-item active" data-category="shopping">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                                <span>Покупки</span>
+                            </div>
+                            <div class="category-item" data-category="food">
+                                <i class="fa-solid fa-utensils"></i>
+                                <span>Еда</span>
+                            </div>
+                            <div class="category-item" data-category="transport">
+                                <i class="fa-solid fa-bus"></i>
+                                <span>Транспорт</span>
+                            </div>
+                            <div class="category-item" data-category="work">
+                                <i class="fa-solid fa-briefcase"></i>
+                                <span>Работа</span>
+                            </div>
+                            <div class="category-item" data-category="entertainment">
+                                <i class="fa-solid fa-clapperboard"></i>
+                                <span>Досуг</span>
+                            </div>
+                            <div class="category-item" data-category="other">
+                                <i class="fa-solid fa-ellipsis"></i>
+                                <span>Другое</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="category" value="shopping">
+                    </div>
+
+                    <div class="form-control">
+                        <label for="date-input">Дата</label>
+                        <input type="date" id="date-input" required>
+                    </div>
+
+                    <div class="form-control">
+                        <label for="amount">Сумма (₽)</label>
+                        <input type="text" id="amount" placeholder="0" inputmode="decimal" required>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Note Modal [NEW] -->
+        <div class="modal-overlay" id="note-modal">
+            <div class="modal">
+                <h3 id="note-modal-title">Новая заметка</h3>
+                <form id="note-form">
+                    <input type="hidden" id="note-edit-id">
+                    <div class="form-control">
+                        <label>Заголовок</label>
+                        <input type="text" id="note-title" placeholder="Название заметки..." required>
+                    </div>
+                    <div class="form-control">
+                        <label>Текст</label>
+                        <textarea id="note-text" placeholder="Ваши мысли..." rows="6" required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeNoteModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Plan Modal [NEW] -->
+        <div class="modal-overlay" id="plan-modal">
+            <div class="modal">
+                <h3 id="plan-modal-title">Новый план</h3>
+                <form id="plan-form">
+                    <input type="hidden" id="plan-edit-id">
+                    <div class="form-control">
+                        <label>Что запланировано?</label>
+                        <input type="text" id="plan-text" placeholder="Например: Полет в отпуск" required>
+                    </div>
+                    <div class="form-control">
+                        <label>Когда?</label>
+                        <input type="date" id="plan-date" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closePlanModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">Данные сохранены</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+
+</html>
